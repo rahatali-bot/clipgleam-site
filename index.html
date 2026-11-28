@@ -1,146 +1,179 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClipGleam — type an idea, leave with a video</title>
-<meta name="description" content="AI video studio: script, characters, scenes, voices, music and edit from one sentence. Pay as you go. Early access open.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
-</head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="index.html"><span class="cam"><span class="lens"></span><span class="beam"></span></span>CLIPGLEAM</a>
-  <div class="links"><a href="index.html" class=on>Home</a><a href="studio.html">Studio</a><a href="services.html">Services</a><a href="showcase.html">Showcase</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a></div>
-  <a class="btn" href="index.html#early">Get early access</a>
-</div></nav>
-<div class="filmstrip"></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipGleam · Sample F · Viewfinder</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* Layout: the page is a camera — viewfinder hero, film-strip templates, cinema-ticket prices */
+:root{--bg:#060607;--ink:#f5f1e8;--mute:#9c978c;--gold:#e9c46a;--gold2:#ffe3a3;--rec:#ff3b30;--line:rgba(245,241,232,.14)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.tag{position:fixed;bottom:14px;left:14px;z-index:80;background:#fff;color:#000;font:600 11px Inter;padding:5px 10px;border-radius:99px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,4vw);background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Inter;letter-spacing:.18em}
+.lens{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}.lens:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.links{display:flex;gap:28px;font-size:14px;color:#ddd6c8}@media(max-width:760px){.links{display:none}}
+.navbtn{border:1.5px solid var(--gold);color:var(--gold);border-radius:99px;padding:8px 18px;font-weight:600;font-size:14px}
+.navbtn:hover{background:var(--gold);color:#000}
+/* HERO = viewfinder */
+.vf{position:relative;height:100vh;min-height:620px;overflow:hidden;cursor:crosshair}
+.scene{position:absolute;inset:0;background:center/cover;transform:scale(1.08);transition:opacity 1s ease}
+.scene.kb{animation:push 18s ease-in-out infinite alternate}
+@keyframes push{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.7)),linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0) 55%)}
+.gleam{position:absolute;inset:-20% auto -20% -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,227,163,.0) 20%,rgba(255,227,163,.28) 50%,transparent 80%);transform:skewX(-18deg);animation:sweep 9s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes sweep{0%,55%{left:-40%}85%,100%{left:120%}}
+.hud{position:absolute;inset:max(80px,9vh) max(16px,4vw) max(28px,4vh);pointer-events:none;font:500 13px "JetBrains Mono",monospace;color:rgba(255,255,255,.85);letter-spacing:.06em}
+.c{position:absolute;width:44px;height:44px;border:2px solid rgba(255,255,255,.8)}
+.c1{left:0;top:0;border-right:0;border-bottom:0}.c2{right:0;top:0;border-left:0;border-bottom:0}.c3{left:0;bottom:0;border-right:0;border-top:0}.c4{right:0;bottom:0;border-left:0;border-top:0}
+.rec{position:absolute;left:58px;top:12px;display:flex;align-items:center;gap:8px}.rec i{width:11px;height:11px;border-radius:50%;background:var(--rec);box-shadow:0 0 12px var(--rec);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.spec{position:absolute;right:58px;top:12px}
+.tc{position:absolute;right:58px;bottom:12px}
+.bat{position:absolute;left:58px;bottom:12px}
+.focus{position:absolute;left:0;top:0;width:120px;height:80px;margin:-40px 0 0 -60px;pointer-events:none;z-index:3;transition:width .3s,height .3s}
+.focus:before,.focus:after{content:"";position:absolute;inset:0;border:2px solid var(--gold);clip-path:polygon(0 0,22% 0,22% 3px,3px 3px,3px 30%,0 30%,0 70%,3px 70%,3px calc(100% - 3px),22% calc(100% - 3px),22% 100%,78% 100%,78% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 70%,100% 70%,100% 30%,calc(100% - 3px) 30%,calc(100% - 3px) 3px,78% 3px,78% 0,100% 0,100% 100%,0 100%)}
+.focus:after{border:0;clip-path:none;inset:50% auto auto 50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold)}
+.focus.lock:before{border-color:#7dff8a}
+.match{position:absolute;left:50%;top:max(96px,12vh);transform:translateX(-50%);z-index:4;font:500 12px "JetBrains Mono";letter-spacing:.1em;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .4s}
+.match.on{opacity:1}
+.copy{position:absolute;z-index:5;left:max(16px,6vw);right:max(16px,6vw);bottom:max(60px,9vh);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+@media(max-width:900px){.copy{grid-template-columns:1fr;gap:22px;bottom:50px}}
+h1{font:400 clamp(52px,8vw,118px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1 em{color:var(--gold2);font-style:italic}
+.lead{color:#e4ddcf;font-size:18px;margin-top:14px;max-width:460px}
+/* slate */
+.slate{background:#0d0d0f;border:1px solid #2a2a2e;border-radius:10px;overflow:visible;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.clap{height:34px;border-radius:9px 9px 0 0;transform-origin:0 100%;background:repeating-linear-gradient(-55deg,#f5f1e8 0 22px,#0d0d0f 22px 44px);transition:transform .18s cubic-bezier(.5,0,.8,.4)}
+.slate.snap .clap{animation:clap .5s}
+@keyframes clap{0%{transform:rotate(-16deg)}45%{transform:rotate(-16deg)}60%{transform:rotate(0)}70%{transform:rotate(-3deg)}80%{transform:rotate(0)}}
+.clap.up{transform:rotate(-16deg)}
+.sl{display:flex;font:400 15px "Bebas Neue",Inter;letter-spacing:.12em;color:var(--mute);border-bottom:1px solid #2a2a2e}
+.sl span{flex:1;padding:6px 12px;border-right:1px solid #2a2a2e}.sl span:last-child{border-right:0}.sl b{color:var(--ink);font-weight:400;margin-left:6px}
+.sin{display:flex;gap:8px;padding:10px}
+.sin input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:17px Inter;padding:10px 8px;outline:none}
+.action{flex:none;border:0;border-radius:8px;padding:12px 20px;background:var(--gold);color:#140f02;font:400 22px "Bebas Neue",Inter;letter-spacing:.1em}
+.action:hover{background:var(--gold2)}
+.hints{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.hints button{border:1px solid #2f2f34;background:none;border-radius:99px;padding:5px 11px;font-size:12px;color:#cfc8ba}
+.hints button:hover{border-color:var(--gold);color:var(--gold2)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+.flash.on{animation:fl .5s}
+@keyframes fl{0%{opacity:.75}100%{opacity:0}}
+.scrollcue{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);font:500 11px "JetBrains Mono";letter-spacing:.2em;color:#bdb6a8}
+/* FILM STRIP (scroll-driven) */
+.reel{position:relative;height:320vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rh{padding:0 max(16px,6vw);margin-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.rh h2{font:400 clamp(40px,5.5vw,76px)/1 "Instrument Serif",serif}.rh h2 em{color:var(--gold2)}
+.rh p{color:var(--mute);max-width:360px}
+.strip{display:flex;width:max-content;background:#111;padding:26px 0;position:relative;will-change:transform}
+.strip:before,.strip:after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 14px,#060607 14px 30px,transparent 30px 44px)}
+.strip:before{top:6px}.strip:after{bottom:6px}
+.fr{flex:none;width:min(420px,78vw);aspect-ratio:16/11;margin-right:14px;position:relative;overflow:hidden;background:center/cover;border-radius:3px;filter:saturate(.9)}
+.fr:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 55%)}
+.fr .ft{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.fr b{display:block;font:400 30px/1 "Bebas Neue",Inter;letter-spacing:.06em}.fr small{color:#d8d1c3;font-size:13px}
+.fr .no{position:absolute;z-index:2;top:12px;left:14px;font:500 11px "JetBrains Mono";color:var(--gold2)}
+.fr button{flex:none;border:1.5px solid var(--gold);background:rgba(0,0,0,.4);color:var(--gold2);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600}
+.fr button:hover{background:var(--gold);color:#000}
+.fr:hover{filter:none}
+@media(max-width:760px){.reel{height:auto}.stick{position:static;height:auto;padding:80px 0}.stripwrap{overflow-x:auto}.strip{transform:none!important}}
+/* steps */
+.steps{padding:110px max(16px,6vw);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps div{border-top:1px solid var(--line);padding-top:20px}
+.steps span{font:500 12px "JetBrains Mono";color:var(--gold)}
+.steps h3{font:400 38px/1.05 "Instrument Serif",serif;margin:10px 0 8px}
+.steps p{color:var(--mute)}
+/* tickets */
+.tix{padding:40px max(16px,6vw) 120px;text-align:center}
+.tix h2{font:400 clamp(40px,5.5vw,72px)/1 "Instrument Serif",serif;margin-bottom:12px}.tix h2 em{color:var(--gold2)}
+.tix>p{color:var(--mute);margin-bottom:40px}
+.trow{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.ticket{position:relative;width:280px;display:flex;background:var(--gold);color:#1a1405;border-radius:12px;text-align:left;transition:transform .3s;-webkit-mask:radial-gradient(circle 12px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket:hover{transform:rotate(-2deg) translateY(-6px)}
+.ticket.pop{background:#f5f1e8}
+.tmain{flex:1;padding:20px 18px 18px 26px}
+.tmain small{font:400 14px "Bebas Neue";letter-spacing:.2em;opacity:.7}
+.tmain b{display:block;font:400 54px/1 "Bebas Neue";margin:4px 0}
+.tmain p{font-size:14px;font-weight:500}
+.stub{width:74px;border-left:2px dashed rgba(0,0,0,.35);display:grid;place-items:center}
+.stub span{transform:rotate(90deg);white-space:nowrap;font:400 16px "Bebas Neue";letter-spacing:.2em}
+footer{border-top:1px solid var(--line);padding:28px max(16px,6vw);color:#7d786e;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:reduce){.scene.kb,.gleam,.rec i{animation:none}}
+</style></head><body>
+<div class="tag">Sample F · Viewfinder (our own idea)</div>
+<nav><a class="logo" href="#"><span class="lens"></span>CLIPGLEAM</a><div class="links"><a href="#reel">Templates</a><a href="#how">How it works</a><a href="#tix">Prices</a></div><a class="navbtn" href="#top">Start filming</a></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="cine">
-    <div class="heroimg"></div><div class="vign"></div>
-    <div class="panel">
-      <div class="eyebrow">From idea to video</div>
-      <h1>Type an idea. <span class="gleam">Leave with a video.</span></h1>
-      <p class="lead">Script, cast, scenes, voices, music and edit, made for you from start to finish. No subscription: pay only for what you make.</p>
-      <form class="ideabox" id="idea"><input id="ideaIn" placeholder="Type your idea…" maxlength="300"><button class="btn" type="submit">Create</button></form>
-      <div class="chips" id="fmt"><button class="chip on" type="button">Short</button><button class="chip" type="button">YouTube</button><button class="chip" type="button">Film</button><button class="chip" type="button">Advert</button><button class="chip" type="button">Music video</button><button class="chip" type="button">Cartoon</button></div>
-      <div class="note">Early access: press Create and we'll save your idea and your place.</div>
-    </div>
-  </div>
+<header class="vf" id="top">
+ <div class="scene kb" id="sA"></div><div class="scene kb" id="sB" style="opacity:0"></div>
+ <div class="shade"></div><div class="gleam"></div>
+ <div class="hud"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+  <div class="rec"><i></i>REC</div><div class="spec">4K · 24 FPS · 2.39:1</div><div class="bat">▮▮▮▯ · ISO 800 · f/2.8</div><div class="tc" id="tc">00:00:00:00</div></div>
+ <div class="focus" id="fo"></div>
+ <div class="match" id="mt"></div>
+ <div class="flash" id="fl"></div>
+ <div class="copy">
+  <div><h1>Say it.<br><em>See it.</em></h1><p class="lead">Type one sentence. ClipGleam writes it, casts it, films it and cuts it. Watch the scene change as you type.</p></div>
+  <form class="slate" id="slate" onsubmit="return action(event)">
+   <div class="clap up" id="clap"></div>
+   <div class="sl"><span>SCENE<b>1</b></span><span>TAKE<b id="take">1</b></span><span>DIRECTOR<b>YOU</b></span></div>
+   <div class="sin"><input id="idea" placeholder="Type your idea… try “a dog who flies a plane”" maxlength="200" autocomplete="off"><button class="action" type="submit">Action!</button></div>
+   <div class="hints" id="hints"></div>
+  </form>
+ </div>
+ <div class="scrollcue">SCROLL TO ROLL FILM ↓</div>
+</header>
 
-  <div class="note" style="text-align:center;margin-top:16px">No card needed to join · pay as you go from £5 · no subscription</div>
-
-  <div class="sec-head reveal" style="margin:64px auto 18px;text-align:center"><div class="eyebrow">Try an example</div><h2>Your idea → your video.</h2><p>Tap an idea and see the kind of picture ClipGleam makes from it.</p></div>
-  <div class="chips" id="ex"></div>
-  <div class="demo">
-    <div class="prompt"><small>Your idea</small><div class="typed" id="typed"></div><button class="btn ghost" type="button" id="useIdea" style="margin-top:6px">Use this idea ↑</button></div>
-    <div class="arrow">→</div>
-    <div class="screen"><small>Your video</small><div class="shot" id="shot"></div><div class="bar">▶<div class="track"><i></i></div><span id="dur">0:30</span></div></div>
-  </div>
-</div></header>
-
-<section id="formats" style="padding-top:40px"><div class="wrap">
-  <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:20px;flex-wrap:wrap"><div><div class="eyebrow">What do you want to make?</div><h2>One studio. Every kind of video.</h2><p>Every picture here was made by our own AI system, in our first tests.</p></div><a class="eyebrow" href="showcase.html" style="text-decoration:none">See the showcase →</a></div>
-  <div class="grid g4">
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_tiktok.jpg);background-position:center 30%"></div><div class="meta"><b>TikTok &amp; Reels</b><small>15–60 s vertical clips</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_youtube.jpg)"></div><div class="meta"><b>YouTube videos</b><small>Episodes &amp; explainers, 16:9</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_perfume.jpg)"></div><div class="meta"><b>Adverts</b><small>Product &amp; brand spots, 10–60 s</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_epic.jpg)"></div><div class="meta"><b>Films</b><small>Short films, scene by scene</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_cartoon.jpg)"></div><div class="meta"><b>Cartoons</b><small>Same characters every episode</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_clay.jpg)"></div><div class="meta"><b>Claymation</b><small>Handmade stop-motion look</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_neon.jpg)"></div><div class="meta"><b>Music videos</b><small>Cut to your track</small></div></a>
-    <a class="tile reveal" href="services.html"><div class="art ph" style="background-image:url(img/show_presenter.jpg)"></div><div class="meta"><b>Business &amp; training</b><small>Presenters, explainers</small></div></a>
-  </div>
+<section class="reel" id="reel"><div class="stick">
+ <div class="rh"><h2>Pick a reel. <em>Make it yours.</em></h2><p>Ready-made templates. Swap the words, faces, voice and music, then press Action.</p></div>
+ <div class="stripwrap"><div class="strip" id="strip"></div></div>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">How it works</div><h2>Four steps. No editing skills.</h2></div>
-  <div class="grid g4">
-    <div class="card reveal"><div class="cimg" style="background-image:url(img/how_idea.jpg)"></div><div class="n">01</div><h3>Type your idea</h3><p>One sentence is enough. Add a script or pictures if you have them.</p></div>
-    <div class="card reveal"><div class="cimg" style="background-image:url(img/how_cast.jpg)"></div><div class="n">02</div><h3>Approve script &amp; cast</h3><p>ClipGleam writes the scenes and designs the characters. Change anything.</p></div>
-    <div class="card reveal"><div class="cimg" style="background-image:url(img/how_board.jpg)"></div><div class="n">03</div><h3>Watch it being made</h3><p>Live progress, shot by shot. Every shot passes a quality check.</p></div>
-    <div class="card reveal"><div class="cimg" style="background-image:url(img/how_share.jpg)"></div><div class="n">04</div><h3>Export &amp; share</h3><p>TikTok, Reels, YouTube or widescreen, ready to post.</p></div>
-  </div>
-</div></section>
+<section class="steps" id="how">
+ <div><span>01 · SCRIPT</span><h3>You type an idea.</h3><p>One sentence is enough. ClipGleam writes the scenes; you change any line.</p></div>
+ <div><span>02 · SHOOT</span><h3>We film every shot.</h3><p>Same faces, same voices, every scene. Weak shots are retaken automatically.</p></div>
+ <div><span>03 · PREMIERE</span><h3>You press share.</h3><p>Ready for TikTok, YouTube or the big screen, in sharp 4K.</p></div>
+</section>
 
-<section id="inside" style="padding-top:0"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Inside the Studio</div><h2>Watch your video being made.</h2><p>Every step is shown live. Every shot is checked before it reaches your edit.</p></div>
-  <div class="flow reveal" style="border:0;padding-top:0">
-    <div class="mock">
-      <div class="row"><span><b>The Last Caravan</b> · short film</span><span class="k">Generate</span></div>
-      <div class="k" style="margin-top:10px">Live progress</div><div class="meter"><i></i></div>
-      <div class="row"><span>✓ Script</span><span class="k">12 scenes</span></div>
-      <div class="row"><span>✓ Cast</span><span class="k">faces &amp; voices locked</span></div>
-      <div class="row"><span>✓ Storyboard</span><span class="k">40 shots planned</span></div>
-      <div class="row"><span>● Scenes</span><span class="k">rendering…</span></div>
-      <div class="row"><span>○ Music · Edit · Final check</span><span class="k">waiting</span></div>
-    </div>
-    <div class="mock" style="padding:0;overflow:hidden">
-      <div class="cimg" style="background-image:url(img/hero_desert.jpg);aspect-ratio:16/9;margin:0;border-radius:0"></div>
-      <div style="padding:16px 20px"><div class="k">Quality check · shot 12 · example screen</div><div class="score"><div><b>94</b><small class="k">Sharp</small></div><div><b>97</b><small class="k">Face</small></div><div><b>91</b><small class="k">Motion</small></div><div><b>95</b><small class="k">Plan</small></div></div>
-      <p style="margin-top:12px"><span class="pill t">PASS</span> <span class="k">A weak shot is retaken automatically.</span></p></div>
-    </div>
-  </div>
-  <p class="reveal"><a class="btn ghost" href="studio.html">Take the full Studio tour →</a></p>
-</div></section>
+<section class="tix" id="tix"><h2>Your ticket <em>in.</em></h2><p>No subscription. Pay for what you make. Credits last a year.</p>
+ <div class="trow">
+  <div class="ticket"><div class="tmain"><small>Admit one · Starter</small><b>£5</b><p>20 credits · about 2½ min of AI film</p></div><div class="stub"><span>ADMIT ONE</span></div></div>
+  <div class="ticket pop"><div class="tmain"><small>Most popular · Pro</small><b>£20</b><p>88 credits · about 11 min of AI film</p></div><div class="stub"><span>ADMIT ONE</span></div></div>
+  <div class="ticket"><div class="tmain"><small>Admit one · Studio</small><b>£50</b><p>240 credits · about 30 min of AI film</p></div><div class="stub"><span>ADMIT ONE</span></div></div>
+ </div></section>
+<footer><span>© 2026 ClipGleam</span><span>hello@clipgleam.com</span></footer>
 
-<section id="prices" style="padding-top:0"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Pricing</div><h2>Pay for minutes, not months.</h2><p>Credit packs from £5. Credits last 12 months. No subscription, nothing to cancel.</p></div>
-  <div class="rates reveal">
-    <div class="rate"><b>£5</b><span>Starter pack · 20 credits</span></div>
-    <div class="rate"><b>8 credits = 1 min</b><span>Fully AI video</span></div>
-    <div class="rate"><b>1 credit = 2 min</b><span>Template video</span></div>
-  </div>
-  <p class="reveal" style="color:var(--mute);margin-bottom:20px">In plain words: <b style="color:var(--ink)">£5 makes about 2½ minutes of full AI video</b>, or about 40 minutes of template video.</p>
-  <a class="btn ghost reveal" href="pricing.html">All prices →</a>
-</div></section>
-
-<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
-  <div class="sec-head reveal"><div class="eyebrow">Questions</div><h2>Quick answers.</h2></div>
-  <details class="reveal"><summary>Do I need any editing skills?</summary><p>No. You type an idea and approve the script and characters. ClipGleam does the filming, voices, music and edit.</p></details>
-  <details class="reveal"><summary>How long does a video take?</summary><p>A short AI clip takes about 5–10 minutes. One minute of full AI video takes about 20–40 minutes. Template videos are quicker.</p></details>
-  <details class="reveal"><summary>Is there a subscription?</summary><p>No. You buy a credit pack from £5 and use it when you like. Credits last 12 months.</p></details>
-  <details class="reveal"><summary>Can I keep the same characters in every episode?</summary><p>Yes. Each character gets one face and one voice, locked for the whole series.</p></details>
-  <details class="reveal"><summary>Is ClipGleam open now?</summary><p>We are in early access. Send us your idea and we'll save your place in the first group.</p></details>
-</div></section>
-
-<section class="final" id="early"><div class="wrap">
-  <div class="eyebrow">Early access</div>
-  <h2>Be one of the <span class="gleam">first</span>.</h2>
-  <p>ClipGleam is opening to a small first group. Send us your idea and we'll save your place.</p>
-  <a class="btn" id="earlyBtn" href="mailto:hello@clipgleam.com?subject=ClipGleam%20early%20access">Get early access</a>
-</div></section>
-<footer><div class="wrap"><span>© 2026 ClipGleam · From idea to video</span><span>hello@clipgleam.com</span></div></footer>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
-
-
-
-const EX=[["Cartoon","A cheeky cat, a clever mouse and a friendly dog share breakfast","show_cartoon","3:00"],
-["Advert","30-second luxury perfume advert, gold light on black glass","show_perfume","0:30"],
-["Music video","A singer in neon rain, slow motion, cut to my song","show_neon","3:20"],
-["Film","Two armies meet on a misty plain at dawn","show_epic","8:00"],
-["Claymation","A clay fox and hedgehog explore a tiny clay village","show_clay","1:00"],
-["Documentary","A river delta at sunrise, seen from the sky","show_delta","5:00"]];
-const el=document.getElementById("typed"),shot=document.getElementById("shot"),ex=document.getElementById("ex");let i=0,iv,auto;
-EX.forEach((e,k)=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=e[0];b.onclick=()=>{clearTimeout(auto);show(k,true)};ex.appendChild(b);});
-function show(k,stay){i=k;const e=EX[k];[...ex.children].forEach((c,n)=>c.classList.toggle("on",n===k));
-shot.style.backgroundImage="url(img/"+e[2]+".jpg)";document.getElementById("dur").textContent=e[3];
-clearInterval(iv);let n=0;el.textContent="";iv=setInterval(()=>{el.textContent=e[1].slice(0,++n);if(n>=e[1].length){clearInterval(iv);if(!stay)auto=setTimeout(()=>show((i+1)%EX.length),3500)}},35);}
-show(0);
-document.getElementById("useIdea").onclick=()=>{const inp=document.getElementById("ideaIn");inp.value=EX[i][1];inp.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();};
-let fmt="Short";
-document.querySelectorAll("#fmt .chip").forEach(c=>c.onclick=()=>{document.querySelectorAll("#fmt .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");fmt=c.textContent;});
-document.getElementById("idea").onsubmit=e=>{e.preventDefault();
-const v=document.getElementById("ideaIn").value.trim();
-const b=document.getElementById("earlyBtn");
-b.href="mailto:hello@clipgleam.com?subject="+encodeURIComponent("ClipGleam early access")+"&body="+encodeURIComponent("My idea ("+fmt+"): "+v);
-document.getElementById("early").scrollIntoView({behavior:"smooth"});
-b.textContent=v?"Send my idea & save my place":"Get early access";};
-
+const IMG="../img/";
+const K=[[/dog|cat|mouse|cartoon|kid|puppy|animal|pixar/i,"show_cartoon","3D cartoon"],[/perfume|advert|ad\b|product|luxury|brand|bottle/i,"show_perfume","Luxury advert"],[/sing|song|music|neon|rap|band|concert/i,"show_neon","Music video"],[/desert|horse|rider|fortress|castle|storm|camel/i,"hero_desert","Epic film"],[/war|army|battle|knight|sword|soldier/i,"show_epic","Battle film"],[/space|astronaut|rocket|planet|alien|sci/i,"show_scifi","Sci-fi"],[/clay|plasticine|stop.?motion|fox|hedgehog/i,"show_clay","Claymation"],[/dance|tiktok|reel|trend/i,"show_tiktok","TikTok"],[/river|nature|drone|documentary|forest|ocean|wildlife/i,"show_delta","Documentary"],[/cricket|football|sport|match|stadium/i,"show_cricket","Sports"],[/youtube|vlog|creator|channel|stream/i,"show_youtube","YouTube"],[/business|presenter|explain|company|training|restaurant|shop/i,"show_presenter","Business"]];
+const A=document.getElementById("sA"),B=document.getElementById("sB");let front=A,curImg="";
+function setScene(n){if(n===curImg)return;curImg=n;const back=front===A?B:A;back.style.backgroundImage=`url(${IMG}${n}.jpg)`;back.style.opacity=1;front.style.opacity=0;front=back}
+setScene("hero_desert");
+const reel=["hero_desert","show_perfume","show_cartoon","show_neon","show_clay"];let ri=0,typing=false;
+setInterval(()=>{if(!typing){ri=(ri+1)%reel.length;setScene(reel[ri])}},6000);
+const inp=document.getElementById("idea"),mt=document.getElementById("mt"),fo=document.getElementById("fo");
+inp.addEventListener("input",()=>{const v=inp.value;typing=v.length>0;const m=K.find(k=>k[0].test(v));if(m){setScene(m[1]);mt.textContent="● LIVE PREVIEW · "+m[2].toUpperCase();mt.classList.add("on");fo.classList.add("lock")}else{mt.classList.remove("on");fo.classList.remove("lock")}});
+const H=[["🐶 Cartoon","A dog who dreams of flying a plane"],["✨ Advert","A perfume bottle bursting from liquid gold"],["🎤 Music","A singer dancing in neon rain"],["🚀 Sci-fi","An astronaut lost on a red planet"],["🦊 Clay","A clay fox opens a tiny bakery"]];
+document.getElementById("hints").innerHTML=H.map((h,i)=>`<button type="button" data-i="${i}">${h[0]}</button>`).join("");
+document.getElementById("hints").onclick=e=>{const b=e.target.closest("button");if(!b)return;inp.value="";typing=true;const t=H[b.dataset.i][1];let n=0;const iv=setInterval(()=>{inp.value=t.slice(0,++n);inp.dispatchEvent(new Event("input"));if(n>=t.length)clearInterval(iv)},28)};
+let take=1;
+function action(e){e.preventDefault();const s=document.getElementById("slate");s.classList.remove("snap");void s.offsetWidth;s.classList.add("snap");const f=document.getElementById("fl");setTimeout(()=>{f.classList.remove("on");void f.offsetWidth;f.classList.add("on")},300);document.getElementById("take").textContent=++take;return false}
+// focus box follows mouse
+const vf=document.querySelector(".vf");let fx=innerWidth*.62,fy=innerHeight*.42,tx=fx,ty=fy;
+vf.addEventListener("mousemove",e=>{const r=vf.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
+(function loop(){fx+=(tx-fx)*.12;fy+=(ty-fy)*.12;fo.style.transform=`translate(${fx}px,${fy}px)`;requestAnimationFrame(loop)})();
+// timecode
+const tc=document.getElementById("tc"),t0=performance.now();
+setInterval(()=>{const s=(performance.now()-t0)/1000,f=Math.floor(s*24)%24,p=x=>String(x).padStart(2,"0");tc.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(Math.floor(s)%60)}:${p(f)}`},42);
+// film strip
+const T=[["TikTok","Rooftop dance promo","show_tiktok","0:15"],["Advert","Luxury perfume","show_perfume","0:30"],["Cartoon","Breakfast friends","show_cartoon","1:00"],["Film","The desert rider","hero_desert","2:00"],["Claymation","Fox lane","show_clay","1:00"],["Music video","Neon rain","show_neon","3:00"],["YouTube","Creator intro","show_youtube","0:10"],["Sci-fi","Deck nine","show_scifi","1:30"],["Documentary","River of kings","show_delta","5:00"],["Business","Explainer presenter","show_presenter","1:00"],["Sports","The final over","show_cricket","0:45"],["Film","Field of banners","show_epic","2:30"]];
+const st=document.getElementById("strip");
+st.innerHTML=T.map((t,i)=>`<div class="fr" style="background-image:url(${IMG}${t[2]}.jpg)"><span class="no">${String(i+1).padStart(2,"0")}A · ${t[0].toUpperCase()}</span><div class="ft"><div><b>${t[1]}</b><small>${t[0]} · ${t[3]}</small></div><button type="button" data-n="${i}">Use</button></div></div>`).join("");
+st.onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=T[b.dataset.n];inp.value="Use template: "+t[1];inp.dispatchEvent(new Event("input"));setScene(t[2]);document.getElementById("top").scrollIntoView({behavior:"smooth"})};
+const reelEl=document.getElementById("reel");
+function roll(){if(innerWidth<=760)return;const r=reelEl.getBoundingClientRect(),total=reelEl.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total)),max=st.scrollWidth-innerWidth+40;st.style.transform=`translateX(${-p*max+ (innerWidth*.06)}px)`}
+addEventListener("scroll",roll,{passive:true});addEventListener("resize",roll);roll();
 </script>
-</body>
-</html>
+</body></html>
