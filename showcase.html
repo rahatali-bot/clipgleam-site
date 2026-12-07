@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=8">
 <style>.art .snd{position:absolute;left:10px;bottom:10px;z-index:2;border:1px solid #fff9;background:rgba(0,0,0,.6);color:#fff;font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}.art .snd:hover{border-color:var(--teal)}</style>
-</head>
+<style>#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:4vw}#lb.on{display:flex}#lb video{max-width:92vw;max-height:78vh;border-radius:12px;background:#000}#lb p{max-width:900px;color:#cfd8d6;text-align:center;font-size:15px;margin:0}#lb b{color:#fff;font-size:18px}#lb .x{position:absolute;top:18px;right:24px;font-size:34px;color:#fff;cursor:pointer;background:none;border:0}#pg .tile .art{cursor:zoom-in}</style></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="index.html"><span class="cam"><span class="lens"></span><span class="beam"></span></span>CLIPGLEAM</a>
@@ -45,5 +45,9 @@ document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{document.qu
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('#pg video[data-src]').forEach(v=>vo.observe(v));
 document.querySelectorAll('#pg .snd').forEach(b=>b.onclick=()=>{const v=b.parentNode.querySelector('video');const on=v.muted;document.querySelectorAll('#pg .snd').forEach(o=>{const ov=o.parentNode.querySelector('video');ov.muted=true;o.textContent='🔊 tap for sound';o.setAttribute('aria-pressed','false')});if(on){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.textContent='🔇 mute';b.setAttribute('aria-pressed','true')}});
-</script></body>
+</script><div id="lb"><button class="x" aria-label="Close">×</button><video controls playsinline loop></video><b></b><p></p></div>
+<script>(()=>{const lb=document.getElementById("lb"),lv=lb.querySelector("video");
+document.querySelectorAll("#pg .tile .art").forEach(a=>a.addEventListener("click",e=>{if(e.target.closest(".snd"))return;const v=a.querySelector("video");if(!v)return;if(v.hasAttribute("controls")&&e.target===v)return;e.preventDefault();const t=a.closest(".tile");lv.src=v.dataset.src||v.currentSrc||v.src;lv.poster=v.poster;lv.muted=false;lb.querySelector("b").textContent=t.querySelector(".meta b")?.textContent||"";lb.querySelector("p").innerHTML=t.querySelector(".meta small")?.innerHTML||"";lb.classList.add("on");lv.play().catch(()=>{lv.muted=true;lv.play()})}));
+const close=()=>{lv.pause();lv.removeAttribute("src");lv.load();lb.classList.remove("on")};
+lb.querySelector(".x").onclick=close;lb.addEventListener("click",e=>{if(e.target===lb)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});})()</script></body>
 </html>
