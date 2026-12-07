@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:28px max(16px,6vw);color:#7d786e
 @media(prefers-reduced-motion:reduce){.scene.kb,.gleam,.rec i{animation:none}}
 </style></head><body>
 <div class="tag">Sample F · Viewfinder (our own idea)</div>
-<nav><a class="logo" href="#"><span class="lens"></span>CLIPGLEAM</a><div class="links"><a href="studio.html">Studio</a><a href="#reel">Templates</a><a href="services.html">Services</a><a href="showcase.html">Showcase</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a></div><a class="navbtn" href="studio.html">Start filming</a></nav>
+<nav><a class="logo" href="#"><span class="lens"></span>CLIPGLEAM</a><div class="links"><a href="studio.html">Studio</a><a href="#reel">Templates</a><a href="services.html">Services</a><a href="showcase.html">Showcase</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a></div><a class="navbtn" href="mailto:hello@clipgleam.com?subject=ClipGleam%20early%20access">Get early access</a></nav>
 
 <header class="vf" id="top">
  <div class="scene kb" id="sA"></div><div class="scene kb" id="sB" style="opacity:0"></div>
@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:28px max(16px,6vw);color:#7d786e
    <div class="clap up" id="clap"></div>
    <div class="sl"><span>SCENE<b>1</b></span><span>TAKE<b id="take">1</b></span><span>DIRECTOR<b>YOU</b></span></div>
    <div class="sin"><input id="idea" placeholder="Type your idea… try “a dog who flies a plane”" maxlength="200" autocomplete="off"><button class="action" type="submit">Action!</button></div>
-   <div class="hints" id="hints"></div>
+   <div class="hints" id="hints"></div><p style="margin:10px 0 0;font-size:13px;opacity:.8">ClipGleam is opening soon — press Action! to join early access with your idea.</p>
   </form>
  </div>
  <div class="scrollcue">SCROLL TO ROLL FILM ↓</div>
@@ -159,7 +159,7 @@ const H=[["🐶 Cartoon","A dog who dreams of flying a plane"],["✨ Advert","A 
 document.getElementById("hints").innerHTML=H.map((h,i)=>`<button type="button" data-i="${i}">${h[0]}</button>`).join("");
 document.getElementById("hints").onclick=e=>{const b=e.target.closest("button");if(!b)return;inp.value="";typing=true;const t=H[b.dataset.i][1];let n=0;const iv=setInterval(()=>{inp.value=t.slice(0,++n);inp.dispatchEvent(new Event("input"));if(n>=t.length)clearInterval(iv)},28)};
 let take=1;
-function action(e){e.preventDefault();const s=document.getElementById("slate");s.classList.remove("snap");void s.offsetWidth;s.classList.add("snap");const f=document.getElementById("fl");setTimeout(()=>{f.classList.remove("on");void f.offsetWidth;f.classList.add("on")},300);document.getElementById("take").textContent=++take;return false}
+function action(e){e.preventDefault();const s=document.getElementById("slate");s.classList.remove("snap");void s.offsetWidth;s.classList.add("snap");const f=document.getElementById("fl");setTimeout(()=>{f.classList.remove("on");void f.offsetWidth;f.classList.add("on")},300);document.getElementById("take").textContent=++take;setTimeout(()=>{const v=(document.getElementById("idea").value||"").trim();location.href="mailto:hello@clipgleam.com?subject="+encodeURIComponent("ClipGleam early access")+"&body="+encodeURIComponent("My idea: "+v)},900);return false}
 // focus box follows mouse
 const vf=document.querySelector(".vf");let fx=innerWidth*.62,fy=innerHeight*.42,tx=fx,ty=fy;
 vf.addEventListener("mousemove",e=>{const r=vf.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
