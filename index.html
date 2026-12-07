@@ -299,9 +299,9 @@ const IMG="../img/";
 const K=[[/dog|cat|mouse|cartoon|kid|puppy|animal|pixar/i,"show_cartoon","3D cartoon"],[/perfume|advert|ad\b|product|luxury|brand|bottle/i,"show_perfume","Luxury advert"],[/sing|song|music|neon|rap|band|concert/i,"show_neon","Music video"],[/desert|horse|rider|fortress|castle|storm|camel/i,"hero_desert","Epic film"],[/war|army|battle|knight|sword|soldier/i,"show_epic","Battle film"],[/space|astronaut|rocket|planet|alien|sci/i,"show_scifi","Sci-fi"],[/clay|plasticine|stop.?motion|fox|hedgehog/i,"show_clay","Claymation"],[/dance|tiktok|reel|trend/i,"show_tiktok","TikTok"],[/river|nature|drone|documentary|forest|ocean|wildlife/i,"show_delta","Documentary"],[/cricket|football|sport|match|stadium/i,"show_cricket","Sports"],[/youtube|vlog|creator|channel|stream/i,"show_youtube","YouTube"],[/business|presenter|explain|company|training|restaurant|shop/i,"show_presenter","Business"]];
 const A=document.getElementById("sA"),B=document.getElementById("sB");let front=A,curImg="";
 function setScene(n){if(n===curImg)return;curImg=n;const back=front===A?B:A;back.style.backgroundImage=`url(${IMG}${n}.jpg?v=4k)`;back.style.opacity=1;front.style.opacity=0;front=back}
-setScene("hero_desert");
-const reel=["hero_desert","show_perfume","show_cartoon","show_neon","show_clay"];let ri=0,typing=false;
-setInterval(()=>{if(!typing){ri=(ri+1)%reel.length;setScene(reel[ri])}},6000);
+setScene("hero_dragon");
+const reel=["hero_dragon","hero_desert","show_perfume","show_cartoon","show_neon","show_clay"];let ri=0,typing=false;
+setInterval(()=>{if(!typing){ri=(ri+1)%reel.length;setScene(reel[ri])}},5000);
 const inp=document.getElementById("idea"),mt=document.getElementById("mt"),fo=document.getElementById("fo");
 inp.addEventListener("input",()=>{const v=inp.value;typing=v.length>0;const m=K.find(k=>k[0].test(v));if(m){setScene(m[1]);mt.textContent="● LIVE PREVIEW · "+m[2].toUpperCase();mt.classList.add("on");fo.classList.add("lock")}else{mt.classList.remove("on");fo.classList.remove("lock")}});
 const H=[["🐶 Cartoon","A dog who dreams of flying a plane"],["✨ Advert","A perfume bottle bursting from liquid gold"],["🎤 Music","A singer dancing in neon rain"],["🚀 Sci-fi","An astronaut lost on a red planet"],["🦊 Clay","A clay fox opens a tiny bakery"]];
