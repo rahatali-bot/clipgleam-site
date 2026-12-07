@@ -299,3 +299,5 @@ a.tile{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.max.walk .mfig,.max.talk .mfig,.mbub{animation:none}}
 .max.fr .mfig{scale:-1 1}
 .mmini{background-image:url(img/max3.webp);background-position:60% 2%;background-size:190%}
+
+@media(max-width:720px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}nav .links{display:flex!important;order:3;width:100%;overflow-x:auto;gap:16px;white-space:nowrap;font-size:14px;-webkit-overflow-scrolling:touch}}
