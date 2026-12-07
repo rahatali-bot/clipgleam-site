@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);padding:28px max(16px,6vw);color:#7d786e
 const IMG="../img/";
 const K=[[/dog|cat|mouse|cartoon|kid|puppy|animal|pixar/i,"show_cartoon","3D cartoon"],[/perfume|advert|ad\b|product|luxury|brand|bottle/i,"show_perfume","Luxury advert"],[/sing|song|music|neon|rap|band|concert/i,"show_neon","Music video"],[/desert|horse|rider|fortress|castle|storm|camel/i,"hero_desert","Epic film"],[/war|army|battle|knight|sword|soldier/i,"show_epic","Battle film"],[/space|astronaut|rocket|planet|alien|sci/i,"show_scifi","Sci-fi"],[/clay|plasticine|stop.?motion|fox|hedgehog/i,"show_clay","Claymation"],[/dance|tiktok|reel|trend/i,"show_tiktok","TikTok"],[/river|nature|drone|documentary|forest|ocean|wildlife/i,"show_delta","Documentary"],[/cricket|football|sport|match|stadium/i,"show_cricket","Sports"],[/youtube|vlog|creator|channel|stream/i,"show_youtube","YouTube"],[/business|presenter|explain|company|training|restaurant|shop/i,"show_presenter","Business"]];
 const A=document.getElementById("sA"),B=document.getElementById("sB");let front=A,curImg="";
-function setScene(n){if(n===curImg)return;curImg=n;const back=front===A?B:A;back.style.backgroundImage=`url(${IMG}${n}.jpg)`;back.style.opacity=1;front.style.opacity=0;front=back}
+function setScene(n){if(n===curImg)return;curImg=n;const back=front===A?B:A;back.style.backgroundImage=`url(${IMG}${n}.jpg?v=4k)`;back.style.opacity=1;front.style.opacity=0;front=back}
 setScene("hero_desert");
 const reel=["hero_desert","show_perfume","show_cartoon","show_neon","show_clay"];let ri=0,typing=false;
 setInterval(()=>{if(!typing){ri=(ri+1)%reel.length;setScene(reel[ri])}},6000);
