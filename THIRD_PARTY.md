@@ -30,3 +30,21 @@ Rule: no AGPL, GPL or non-commercial code goes inside ClipGleam. Those tools may
 | CLAP `laion/larger_clap_general` | picks the sound that best matches the prompt, and does the quality check | Apache-2.0 |
 | AST `MIT/ast-finetuned-audioset-10-10-0.4593` | independent "listen" check (what it hears vs the prompt) | BSD-3-Clause |
 | ffmpeg (separate tool, not shipped) | mixing, loudness normalisation | LGPL/GPL binary used as an external tool only |
+
+## ClipGleam Sound v2 (12/12/2026): sound designed from the picture
+| Part | Use | Licence |
+|---|---|---|
+| Claude (Anthropic) via `claude -p`, the owner's existing Claude subscription | reads 24 frames, writes the sound plan (beds + timed one-shot events) | Anthropic consumer/commercial terms; output is ours; no new paid service |
+| OpenCV Farneback optical flow (`opencv-python`) | finds the frames where contact happens, so each sound lands on its frame | Apache-2.0 |
+| Freesound CC0 sounds, CLAP, AST, ffmpeg | as in v1 above | as above |
+
+**Open text-to-audio models checked for commercial use in the UK (12/12/2026):**
+| Model | Weights licence | Commercial use? |
+|---|---|---|
+| Stable Audio Open 1.0 / Open Small (Stability AI) | Stability AI Community License (last updated 5 Jul 2024); training audio CC0 / CC-BY / CC Sampling+ | **Yes, if annual revenue of us + affiliates is at most USD 1,000,000.** Above that the licence ends and an Enterprise licence is needed. Also required: register commercial use with Stability (stability.ai/community-license), show "Powered by Stability AI" and ship a Notice file. Worldwide, no UK exclusion. HF repo is gated. |
+| AudioLDM2 (cvssp/audioldm2) | CC BY-NC-SA 4.0 | No |
+| Tango 2 (declare-lab/tango2) | CC BY-NC-SA 4.0 | No |
+| TangoFlux (declare-lab) | "non-commercial research use only" | No |
+| AudioGen medium (facebook/audiogen-medium) | CC BY-NC 4.0 | No |
+
+Stable Audio Open is the only usable generator. **Not yet in use:** the Hugging Face gate has not been accepted on our account and commercial use is not yet registered with Stability. Both are the owner's signature, so v2 ships with CC0 sounds only.
