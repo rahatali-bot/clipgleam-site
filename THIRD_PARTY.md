@@ -47,4 +47,20 @@ Rule: no AGPL, GPL or non-commercial code goes inside ClipGleam. Those tools may
 | TangoFlux (declare-lab) | "non-commercial research use only" | No |
 | AudioGen medium (facebook/audiogen-medium) | CC BY-NC 4.0 | No |
 
-Stable Audio Open is the only usable generator. **Not yet in use:** the Hugging Face gate has not been accepted on our account and commercial use is not yet registered with Stability. Both are the owner's signature, so v2 ships with CC0 sounds only.
+Stable Audio Open is the only usable generator.
+
+## ClipGleam Sound v3 (12/12/2026): generation step
+| Part | Use | Licence |
+|---|---|---|
+| Stable Audio Open 1.0 (stabilityai/stable-audio-open-1.0), unmodified, run on a RunPod GPU via diffusers | generates the one-shots and ambience beds the CC0 bank lacks or matches poorly | Stability AI Community License (5 Jul 2024): **free while annual revenue of ClipGleam + affiliates is under USD 1M**; Enterprise licence needed above that |
+
+Duties met: owner accepted the Hugging Face gate and signed the Community License (account TeachMe00, 12/12/2026 05:03); Notice file + copy of the agreement in `engine/sound/NOTICE` and `engine/sound/STABILITY_AI_COMMUNITY_LICENSE.md`; "Sound effects powered by Stability AI" in the site footer. Generated sounds are stored with licence `SAO-Community` in the sound bank; CC0 files keep `CC0-1.0`.
+
+## ClipGleam Lip Line PATCH fix (12/12/2026): blends the new mouth into the face
+| Part | Use | Licence |
+|---|---|---|
+| MediaPipe Face Landmarker (`mediapipe` + `face_landmarker.task` model) | face landmarks -> lips/chin mask (the face-parsing mask), patch score zones | Apache-2.0 (code and model) |
+| OpenCV (`opencv-python`) | colour (Lab) transfer, feathering, unsharp mask, grain, seam measures | Apache-2.0 |
+| NumPy | arrays | BSD-3-Clause |
+
+Checked and NOT used: BiSeNet face-parsing weights (trained on CelebAMask-HQ, non-commercial dataset terms); GFPGAN restore (non-commercial parts, dropped 07/12).
